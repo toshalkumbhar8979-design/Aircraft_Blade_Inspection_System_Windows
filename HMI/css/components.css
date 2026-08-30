@@ -1,0 +1,224 @@
+/* Industrial Buttons */
+.btn {
+    display: inline-block;
+    padding: 15px 25px;
+    background-color: var(--button-gray);
+    border: 2px solid var(--button-border);
+    border-top-color: #ffffff;
+    border-left-color: #ffffff;
+    border-bottom-color: #666666;
+    border-right-color: #666666;
+    color: var(--text-dark);
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    text-transform: uppercase;
+}
+
+.btn:active {
+    border-top-color: #666666;
+    border-left-color: #666666;
+    border-bottom-color: #ffffff;
+    border-right-color: #ffffff;
+    background-color: #cccccc;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.btn.primary {
+    background-color: var(--title-blue);
+    color: var(--text-light);
+    border-top-color: #3366cc;
+    border-left-color: #3366cc;
+    border-bottom-color: #001144;
+    border-right-color: #001144;
+}
+
+.btn.primary:active {
+    background-color: #002277;
+    border-top-color: #001144;
+    border-left-color: #001144;
+    border-bottom-color: #3366cc;
+    border-right-color: #3366cc;
+}
+
+.btn.danger {
+    background-color: var(--status-red);
+    color: var(--text-light);
+    border-top-color: #ff3333;
+    border-left-color: #ff3333;
+    border-bottom-color: #880000;
+    border-right-color: #880000;
+}
+
+.btn.success {
+    background-color: var(--status-green);
+    color: var(--text-dark);
+    border-top-color: #33ff33;
+    border-left-color: #33ff33;
+    border-bottom-color: #008800;
+    border-right-color: #008800;
+}
+
+.btn:disabled {
+    background-color: #aaaaaa;
+    color: #666666;
+    border-color: #999999;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* Nav Buttons for Bottom Bar */
+.nav-btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    height: 100%;
+    margin: 0;
+    border: 1px solid #777;
+    background-color: #bbbbbb;
+    font-weight: bold;
+}
+
+/* Status Indicators */
+.indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.indicator-light {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #555;
+    background-color: #888; /* Off state */
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+.indicator.on .indicator-light {
+    background-color: var(--status-green);
+    box-shadow: 0 0 10px var(--status-green), inset 2px 2px 5px rgba(255,255,255,0.5);
+}
+
+.indicator.error .indicator-light {
+    background-color: var(--status-red);
+    box-shadow: 0 0 10px var(--status-red), inset 2px 2px 5px rgba(255,255,255,0.5);
+}
+
+.indicator.warning .indicator-light {
+    background-color: var(--status-yellow);
+    box-shadow: 0 0 10px var(--status-yellow), inset 2px 2px 5px rgba(255,255,255,0.5);
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 100%;
+    height: 40px;
+    background-color: #aaaaaa;
+    border: 2px solid #555;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--title-blue);
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.progress-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px #000;
+    font-size: 20px;
+}
+
+/* Grid Layouts */
+.grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background-color: #e8e8e8;
+    border: 2px solid var(--dark-gray);
+    padding: 15px;
+}
+
+.panel-title {
+    background-color: var(--dark-gray);
+    color: var(--text-light);
+    margin: -15px -15px 15px -15px;
+    padding: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Overlay / Modal */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1024px;
+    height: 600px;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: var(--bg-gray);
+    border: 4px solid var(--status-red);
+    padding: 30px;
+    text-align: center;
+    min-width: 600px;
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.5);
+}
+
+.modal.warning {
+    border-color: var(--status-yellow);
+}
+
+.modal h1 {
+    font-size: 48px;
+    color: var(--status-red);
+    margin-bottom: 20px;
+}
+
+.modal.warning h1 {
+    color: #b38f00; /* Darker yellow for text */
+}
+
+/* Data Display Box */
+.data-box {
+    background-color: #ffffff;
+    border: 2px inset #999;
+    padding: 10px;
+    text-align: right;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 28px;
+    font-weight: bold;
+    min-width: 120px;
+}
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}

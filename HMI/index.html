@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delta DOP-107 HMI Digital Twin v5</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/mimic.css">
+</head>
+<body>
+    <div id="hmi-bezel">
+        <div id="hmi-screen">
+            <!-- REPLAY MODE BANNER -->
+            <div id="hmi-replay-banner" style="display: none; background: #ffff00; color: #000; height: 50px; position: absolute; top: 0; left: 0; right: 0; z-index: 100; align-items: center; justify-content: space-between; padding: 0 20px; font-weight: bold; border-bottom: 3px solid #ff9900;">
+                <div style="font-size: 24px;">▶ REPLAY MODE</div>
+                <div style="font-size: 18px;">Speed: <span id="replay-speed">1x</span></div>
+                <button class="btn danger" style="padding: 5px 15px;" onclick="window.HMI.Sim.Recorder.stopPlayback()">EXIT REPLAY</button>
+            </div>
+
+            <div id="hmi-views" class="screen-container">
+                <!-- Screens loaded here dynamically -->
+            </div>
+            
+            <div id="hmi-footer">
+                <div class="footer-item" id="ftr-plc">PLC: Wait</div>
+                <div class="footer-item" id="ftr-servo">Servo: Wait</div>
+                <div class="footer-item" id="ftr-vis">Vision: Wait</div>
+                <div class="footer-item" id="ftr-cam">Cam: Wait</div>
+                <div class="footer-item" id="ftr-usr" style="cursor: pointer;" onclick="window.HMI.UI.PopupManager.showEngineerLogin()">User: OPERATOR</div>
+                <div class="footer-item" id="ftr-date" style="flex: 2; text-align: right;"></div>
+            </div>
+
+            <!-- Popup Overlay Layer -->
+            <div id="hmi-popup-layer" class="overlay" style="display: none;">
+                <div class="modal" id="hmi-popup-content">
+                    <!-- Popups injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Configuration and Context -->
+    <script src="js/config.js?v=8"></script>
+    <script src="js/core/MachineContext.js?v=8"></script>
+    <script src="js/core/HardwareInterface.js?v=8"></script>
+
+    <!-- UI Managers -->
+    <script src="js/ui/PopupManager.js?v=8"></script>
+    <script src="js/ui/Mimic.js?v=8"></script>
+
+    <!-- Simulators -->
+    <script src="js/sim/AlarmManager.js?v=8"></script>
+    <script src="js/sim/PLC.js?v=8"></script>
+    <script src="js/sim/Vision.js?v=8"></script>
+    <script src="js/sim/InspectionRecorder.js?v=8"></script>
+    <script src="js/sim/RecipeEngine.js?v=8"></script>
+
+    <!-- State Engine -->
+    <script src="js/core/StateEngine.js?v=8"></script>
+    <script src="js/ui/AppController.js?v=13"></script>
+
+    <!-- Screen Templates -->
+    <script src="screens/startup.js?v=13"></script>
+    <script src="screens/boot.js?v=13"></script>
+    <script src="screens/homing.js?v=13"></script>
+    <script src="screens/dashboard.js?v=13"></script>
+    <script src="screens/recipe.js?v=13"></script>
+    <script src="screens/load_blade.js?v=13"></script>
+    <script src="screens/manual.js?v=13"></script>
+    <script src="screens/vision.js?v=13"></script>
+    <script src="screens/reports.js?v=13"></script>
+    <script src="screens/alarms.js?v=13"></script>
+    <script src="screens/settings.js?v=13"></script>
+    <script src="screens/inspection.js?v=13"></script>
+    <script src="screens/processing.js?v=13"></script>
+    <script src="screens/result.js?v=13"></script>
+    <script src="screens/maintenance.js?v=13"></script>
+    <script src="screens/about.js?v=13"></script>
+</body>
+</html>

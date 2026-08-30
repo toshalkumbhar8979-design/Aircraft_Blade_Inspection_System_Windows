@@ -1,0 +1,25 @@
+# Core backend dependencies (minimal set for running the defect detection server)
+fastapi>=0.139.0
+uvicorn>=0.51.0
+python-dotenv>=1.2.2
+python-multipart>=0.0.32
+PyJWT>=2.13.0
+pydantic>=2.13.0
+
+# Computer Vision / AI
+opencv-python>=5.0.0
+numpy>=2.4.0
+torch>=2.13.0
+torchvision>=0.28.0
+ultralytics>=8.4.90
+albumentations>=2.0.8
+pillow>=12.3.0
+
+# Utilities
+tqdm>=4.68.0
+scipy>=1.17.0
+matplotlib>=3.11.0
+pandas>=3.0.0
+PyYAML>=6.0.3
+requests>=2.32.0
+safetensors>=0.8.0

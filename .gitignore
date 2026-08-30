@@ -1,0 +1,26 @@
+data*/
+*.zip
+*venv*/
+*.env
+*2026*
+__pycache__/
+*node_modules*/
+*logs*/
+*.log
+*cache*/
+uvchamsdk.20250722/
+labelstudio*/
+*.json
+/storage/**
+body_server/
+main_server/
+frontend1/
+**$**
+label_studio_data/
+*.pt*
+
+# ---- OTA EXCEPTION: AI model weights MUST ship via GitHub OTA ----
+REM Last-match-wins: the rules below re-include the model folder so
+REM blade_detect.pt / hr_net.pth are versioned and delivered by ota_update.bat
+!backend/models/
+!backend/models/**

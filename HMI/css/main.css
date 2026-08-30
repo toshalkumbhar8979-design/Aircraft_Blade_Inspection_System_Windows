@@ -1,0 +1,134 @@
+/* Global Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+body {
+    background-color: #2c2c2c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* HMI Bezel Simulation */
+#hmi-bezel {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), inset 0 0 5px rgba(255, 255, 255, 0.1);
+    position: relative;
+    aspect-ratio: 1024 / 600;
+    max-height: 90vh;
+    max-width: 95vw;
+}
+
+/* The actual 1024x600 screen */
+#hmi-screen {
+    width: 1024px;
+    height: 600px;
+    background-color: #d0d0d0;
+    color: #000000;
+    position: relative;
+    overflow: hidden;
+    transform-origin: top left;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Industrial Color Palette */
+:root {
+    --bg-gray: #d0d0d0;
+    --dark-gray: #555555;
+    --title-blue: #003399;
+    --status-green: #00cc00;
+    --status-red: #cc0000;
+    --status-yellow: #ffcc00;
+    --button-gray: #e0e0e0;
+    --button-border: #888888;
+    --text-light: #ffffff;
+    --text-dark: #000000;
+}
+
+/* Screen Layout Classes */
+#hmi-views {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.screen-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-bar {
+    height: 50px;
+    background-color: var(--title-blue);
+    color: var(--text-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    font-size: 24px;
+    font-weight: bold;
+    border-bottom: 2px solid #001144;
+}
+
+.bottom-bar {
+    height: 60px;
+    background-color: var(--dark-gray);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0 10px;
+    gap: 10px;
+    border-top: 2px solid #333;
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+    position: relative;
+    overflow-y: auto;
+}
+
+/* Persistent Footer */
+#hmi-footer {
+    height: 30px;
+    background-color: #bbbbbb;
+    border-top: 2px inset #999;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    padding: 0 10px;
+}
+
+.footer-item {
+    flex: 1;
+    border-right: 1px solid #999;
+    padding: 0 5px;
+    text-align: center;
+}
+.footer-item:last-child {
+    border-right: none;
+}
+.ftr-ok { color: var(--status-green); }
+.ftr-err { color: var(--status-red); }
+
+/* Typography */
+h1, h2, h3 { margin: 0; font-weight: bold; }
+h2 { font-size: 28px; margin-bottom: 15px; color: var(--title-blue); }
+.label { font-size: 18px; font-weight: bold; color: var(--dark-gray); }
+.value { font-size: 24px; font-weight: bold; font-family: 'Courier New', Courier, monospace; }

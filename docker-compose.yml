@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+
+  backend:
+    build:
+      context: ./backend
+    container_name: blade-defect-backend
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8001
+      SECRET_KEY: ${SECRET_KEY}
+      WORK_DIR: /app
+      STORAGE_DIR: storage
+      RESULT_DIR: results
+      UPLOAD_DIR: uploads
+      RETRAIN_DIR: retrain
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./storage:/app/storage
+      - ./backend/models:/app/models
+      - ./quick_uploads:/app/quick_uploads
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: blade-defect-frontend
+    expose:
+      - "3000"
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: ./nginx
+    container_name: blade-defect-nginx
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
