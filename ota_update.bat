@@ -57,7 +57,7 @@ call :writelog "Tools verified: git + docker present."
 
 echo [2/6] Checking connection to the update server...
 if not exist ".git" goto :not_a_repository
-git remote get-url origin >nul 2>nul || call :fatal "Repo has no remote 'origin'. Run: git remote add origin https://your-server/repo.git"
+git remote get-url origin >nul 2>nul || call :fatal "Repo has no remote 'origin'. Run: git remote add origin https://github.com/toshalkumbhar8979-design/Aircraft_Blade_Inspection_System_Windows.git"
 for /f "delims=" %%U in ('git remote get-url origin 2^>nul') do set "REPO_URL=%%U"
 echo       Update server: %REPO_URL%
 call :writelog "Remote origin = %REPO_URL%"
@@ -170,7 +170,7 @@ echo(
 echo       git init
 echo       git checkout -b main
 echo       git lfs install                 ^(only if models use Git LFS^)
-echo       git remote add origin https://YOUR-SERVER/blade-inspection.git
+echo       git remote add origin https://github.com/toshalkumbhar8979-design/Aircraft_Blade_Inspection_System_Windows.git
 echo       git fetch origin
 echo       git reset --hard origin/main
 echo       git add -A ^&^& git commit -m "Baseline" ^&^& git push -u origin main
